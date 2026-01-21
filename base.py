@@ -15,8 +15,8 @@ from email_notifier import EmailNotifier
 class InventoryDB:
     def __init__(self):
         try:
-            # Read MongoDB URI from environment variable
             mongo_uri = os.getenv("MONGO_URI")
+            db_name = os.getenv("MONGO_DB", "Harshdeep_Personal")
 
             if not mongo_uri:
                 raise Exception("MONGO_URI environment variable not set")
@@ -26,8 +26,7 @@ class InventoryDB:
                 serverSelectionTimeoutMS=5000
             )
 
-            # Database name
-            self.db = self.client["Harshdeep_Personal"]
+            self.db = self.client[db_name]
 
             logging.info("MongoDB connected successfully")
 
@@ -45,7 +44,6 @@ class InventoryDB:
 
         except Exception as err:
             logging.error(f"Database connection failed: {err}")
-            # DO NOT crash app – let API still start
             self.client = None
             self.db = None
             self.Product = None
