@@ -5,6 +5,7 @@ import logging
 from datetime import datetime, timedelta
 from typing import Optional, List, Literal
 from fastapi import FastAPI, HTTPException, Depends, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, EmailStr, Field
 from base import InventoryDB
@@ -16,6 +17,17 @@ from base import InventoryDB
 app = FastAPI(
     title="Smart Inventory Management System",
     version="1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://h321-deep.github.io",
+        "http://localhost:4200"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
 )
 
 db = InventoryDB()
